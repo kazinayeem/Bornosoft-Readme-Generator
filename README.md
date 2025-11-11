@@ -74,8 +74,8 @@ Start by cloning the project files to your local machine:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/yourusername/gemini-readme-generator.git
-# Replace 'yourusername' with the actual repository location
+git clone https://github.com/kazinayeem/Bornosoft-Readme-Generator.git
+
 
 # 2. Navigate to the project directory
 cd gemini-readme-generator
