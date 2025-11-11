@@ -190,7 +190,7 @@ We welcome contributions to enhance the functionality, styling, or documentation
 1.  **Fork** the repository on GitHub.
 2.  **Clone** your forked repository:
     ```bash
-    git clone https://github.com/your-username/gemini-readme-generator.git
+    git clone https://github.com/kazinayeem/Bornosoft-Readme-Generator.git
     ```
 3.  **Create a new branch** for your feature or fix:
     ```bash
@@ -222,7 +222,7 @@ See the [LICENSE](LICENSE) file for details.
 ```
 MIT License
 
-Copyright (c) 2024 Bornosoftnr
+Copyright (c) 2025 Bornosoftnr
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
