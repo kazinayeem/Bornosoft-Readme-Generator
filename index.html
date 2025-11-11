@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini README Generator</title>
+
+    <!-- SEO & Branding Meta Tags -->
+    <meta name="description" content="Generate professional README.md files instantly for any project framework using the Gemini API.">
+    <meta name="keywords" content="README, Generator, Gemini, AI, React, Next.js, Node.js, Markdown, bornosoftnr">
+    <meta name="author" content="Bornosoftnr">
+    <meta property="og:title" content="Gemini README Generator">
+    <meta property="og:description" content="Generate professional README.md files instantly for any project framework using the Gemini API.">
+    <meta property="og:url" content="https://bornosoftnr.com/">
+    <!-- Favicon using provided URL with a placeholder fallback -->
+    <link rel="icon" href="https://bornosoftnr.com/logo.png" onerror="this.href='https://placehold.co/16x16/1e40af/fde047?text=B'">
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Marked.js for Markdown Preview -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Configure Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-blue': '#1e40af', // Darker Blue
+                        'accent-yellow': '#fde047', // Light Yellow
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* General styling for a clean, white theme */
+        body {
+            background-color: #f7f9fb;
+            color: #1f2937;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Styling for the markdown preview */
+        .markdown-preview h1 { font-size: 1.875rem; font-weight: bold; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-top: 1.5rem; }
+        .markdown-preview h2 { font-size: 1.5rem; font-weight: 600; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.4rem; margin-top: 1.25rem; }
+        .markdown-preview h3 { font-size: 1.25rem; font-weight: 600; margin-top: 1rem; }
+        .markdown-preview p { margin-top: 0.75rem; line-height: 1.6; }
+        .markdown-preview ul, .markdown-preview ol { list-style-position: outside; margin-left: 1.5rem; padding: 0.5rem 0; }
+        .markdown-preview ul { list-style-type: disc; }
+        .markdown-preview ol { list-style-type: decimal; }
+        .markdown-preview pre { background-color: #eef2ff; /* Light Blue background for code */ padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin-top: 1rem; border: 1px solid #c7d2fe; }
+        .markdown-preview code { font-family: monospace; background-color: #eef2ff; }
+        .markdown-preview blockquote { border-left: 4px solid #1e40af; padding-left: 1rem; color: #4b5563; margin: 1rem 0; background-color: #f9fafb; padding: 0.75rem; border-radius: 0.25rem; }
+
+        /* Custom animation for the full-screen loading overlay */
+        .loader {
+            border-top-color: #3b82f6;
+            animation: spin 1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body class="font-sans">
+
+    <!-- Main Application Container -->
+    <div class="flex-grow">
+        <!-- Header -->
+        <header class="bg-primary-blue shadow-xl text-white p-4 sticky top-0 z-10">
+            <!-- Ensured max-width consistency with main content -->
+            <div class="max-w-4xl mx-auto flex justify-between items-center lg:max-w-7xl">
+                
+                <!-- START: Title and New Branding Text -->
+                <div class="flex items-end space-x-3"> 
+                    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">README.md Generator</h1>
+                    <!-- Added branding text, hidden on small screens for better mobile layout -->
+                    <p class="text-sm text-accent-yellow hidden sm:block">A product of Bornosoftnr.com</p>
+                </div>
+                <!-- END: Title and New Branding Text -->
+
+                <!-- Settings Icon button -->
+                <button id="showSettingsButton" class="text-accent-yellow hover:text-white transition duration-150 p-2 rounded-full hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-accent-yellow">
+                    <!-- Inline SVG for settings icon (cog) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924-1.756 0-3.35a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37h.001z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="max-w-4xl mx-auto w-full p-4 md:p-6 grid md:grid-cols-2 gap-6 lg:max-w-7xl">
+
+            <!-- Input Controls (Left Column / Top on Mobile) -->
+            <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg flex flex-col order-1 min-h-[400px]">
+                <h2 class="text-xl font-semibold mb-4 text-primary-blue border-b pb-2">Generation Settings</h2>
+
+                <!-- Project Type -->
+                <div class="mb-4">
+                    <label for="projectType" class="block text-sm font-medium text-gray-700 mb-1">Project Framework</label>
+                    <select id="projectType" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-primary-blue focus:border-primary-blue transition duration-150 text-sm appearance-none">
+                        <option value="React App">React App (CRA/Vite)</option>
+                        <option value="Next.js App">Next.js App</option>
+                        <option value="Vue.js App">Vue.js App</option>
+                        <option value="Angular App">Angular App</option>
+                        <option value="SvelteKit App">SvelteKit App</option>
+                        <option value="Vanilla JavaScript/HTML">Vanilla JavaScript/HTML</option>
+                        <option value="Node.js (Backend/CLI)">Node.js (Backend/CLI)</option>
+                        <option value="Python (Django/Flask)">Python (Django/Flask)</option>
+                        <option value="Mobile App (React Native/Flutter)">Mobile App (React Native/Flutter)</option>
+                        <option value="Data Science Project (Jupyter/Pandas)">Data Science Project (Jupyter/Pandas)</option>
+                        <option value="General Repository/Script">General Repository/Script</option>
+                    </select>
+                </div>
+
+                <!-- Length Option -->
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Length & Detail</label>
+                    <div class="flex flex-wrap gap-2 justify-between">
+                        <button data-length="Short" class="length-btn active bg-primary-blue text-white flex-1 px-3 py-2 rounded-full text-xs md:text-sm font-medium shadow-md transition duration-150 hover:bg-blue-700">Short</button>
+                        <button data-length="Medium" class="length-btn bg-gray-200 text-gray-700 flex-1 px-3 py-2 rounded-full text-xs md:text-sm font-medium shadow-md transition duration-150 hover:bg-gray-300">Medium</button>
+                        <button data-length="Long" class="length-btn bg-gray-200 text-gray-700 flex-1 px-3 py-2 rounded-full text-xs md:text-sm font-medium shadow-md transition duration-150 hover:bg-gray-300">Long</button>
+                        <button data-length="Extra Long" class="length-btn bg-gray-200 text-gray-700 flex-1 px-3 py-2 rounded-full text-xs md:text-sm font-medium shadow-md transition duration-150 hover:bg-gray-300">Extra Long</button>
+                    </div>
+                </div>
+
+                <!-- Project Description -->
+                <div class="flex-grow mb-4">
+                    <label for="descriptionInput" class="block text-sm font-medium text-gray-700 mb-1">Project Description & Key Features</label>
+                    <textarea id="descriptionInput" rows="6" class="w-full border border-gray-300 rounded-lg p-3 h-full min-h-[150px] resize-none focus:ring-primary-blue focus:border-primary-blue transition duration-150 text-sm shadow-inner" placeholder="E.g., A mobile-responsive e-commerce site for books, using React, Tailwind CSS, and a mock API. Features include cart, filtering, and user authentication."></textarea>
+                </div>
+
+                <!-- Generate Button -->
+                <button id="generateButton" class="w-full bg-primary-blue text-white py-3 rounded-lg font-bold text-lg shadow-xl hover:bg-blue-800 transition duration-200 disabled:opacity-50 flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-blue-300">
+                    <span id="buttonText">Generate README</span>
+                </button>
+            </div>
+
+            <!-- Output and Preview (Right Column / Bottom on Mobile) -->
+            <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg flex flex-col order-2 min-h-[400px]">
+                <div class="flex justify-between items-center mb-4 border-b pb-2">
+                    <h2 class="text-xl font-semibold text-primary-blue">Generated README.md</h2>
+                    <button id="copyButton" class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium hover:bg-gray-200 transition duration-150 shadow-sm disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-gray-300">
+                        Copy Markdown
+                    </button>
+                </div>
+
+                <!-- Output Area (Markdown Text) -->
+                <div class="relative flex-grow min-h-[150px] mb-4">
+                    <textarea id="markdownOutput" rows="10" class="absolute inset-0 w-full h-full border border-gray-300 rounded-lg p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary-blue transition duration-150 shadow-inner" readonly placeholder="Your generated Markdown will appear here."></textarea>
+                </div>
+
+                <!-- Preview Area -->
+                <h3 class="text-lg font-semibold mb-2 mt-4 text-primary-blue border-b pb-1">Live Preview</h3>
+                <div id="previewContainer" class="flex-grow overflow-y-auto p-3 border border-gray-300 rounded-lg bg-gray-50 markdown-preview shadow-inner" style="min-height: 200px;">
+                    <p class="text-gray-500">The rendered HTML preview of the README will show here.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="p-4 text-center text-sm text-gray-500 bg-white border-t mt-8">
+        <!-- Ensured max-width consistency with main content -->
+        <div class="max-w-4xl mx-auto lg:max-w-7xl">
+            <p>
+                Product made by 
+                <a href="https://bornosoftnr.com/" target="_blank" class="text-primary-blue hover:text-blue-700 font-semibold transition duration-150">bornosoftnr.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- API Key Modal -->
+    <div id="apiKeyModal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center z-50 transition-opacity duration-300">
+        <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-sm mx-4 transform transition-transform duration-300 scale-95 relative" id="modalContent">
+            
+            <!-- Close Button -->
+            <button id="closeModalButton" class="absolute top-3 right-3 text-gray-400 hover:text-red-500 transition duration-150 p-1 rounded-full bg-gray-50 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-red-300">
+                <!-- Close Icon (X) -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            
+            <h2 class="text-2xl font-bold mb-4 text-primary-blue">Application Settings</h2>
+            <p class="text-sm text-gray-600 mb-4">The model ID is fixed. Only your Gemini API Key is required and saved locally.</p>
+
+            <!-- API Key Tip and Link -->
+            <div class="mb-4 p-3 bg-yellow-50 border-l-4 border-accent-yellow rounded-lg">
+                <p class="text-sm font-medium text-gray-800">Need an API Key?</p>
+                <a href="https://aistudio.google.com/api-keys" target="_blank" class="text-primary-blue hover:text-blue-700 font-semibold text-sm underline transition duration-150 flex items-center">
+                    Get your key from Google AI Studio
+                    <!-- External Link Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </a>
+            </div>
+            
+            <!-- API Key Input with Toggle Button (MODIFIED) -->
+            <label for="apiKeyInput" class="block text-sm font-medium text-gray-700 mb-1">Gemini API Key</label>
+            <div class="relative mb-4">
+                <input type="password" id="apiKeyInput" class="w-full border border-gray-300 rounded-lg p-3 pr-10 focus:ring-primary-blue focus:border-primary-blue shadow-inner" placeholder="Your API Key Here" autocomplete="off">
+                <button type="button" id="toggleApiKeyVisibility" class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-primary-blue transition duration-150 focus:outline-none">
+                    <!-- Icon Container for dynamic replacement -->
+                    <span id="eyeIconContainer">
+                        <!-- Closed eye icon (default) -->
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.027 10.027 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.064-1.789m.677 1.059a5 5 0 017.159 4.102m-4.502 1.455a7.973 7.973 0 00-1.492.353m-1.579.526a.5.5 0 01-.842-.562 10.038 10.038 0 013.882-6.526M12 15a3 3 0 100-6 3 3 0 000 6z"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+            
+            <!-- Model ID Info (Read-only/Fixed) -->
+            <label class="block text-sm font-medium text-gray-700 mb-1">Gemini Model ID (Fixed)</label>
+            <input type="text" value="gemini-2.5-flash-preview-09-2025" class="w-full border border-gray-300 rounded-lg p-3 mb-4 bg-gray-100 text-gray-500 shadow-inner" readonly>
+
+            <button id="saveApiKeyButton" class="w-full bg-primary-blue text-white py-2 rounded-lg font-semibold hover:bg-blue-800 transition duration-150 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                Save Settings
+            </button>
+            <p id="keyError" class="text-red-500 text-sm mt-2 hidden">API Key cannot be empty.</p>
+        </div>
+    </div>
+
+    <!-- Global Loading Overlay (for API calls) -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-gray-900 bg-opacity-90 hidden flex-col items-center justify-center z-[100] transition-opacity duration-300 opacity-0">
+        <!-- Centered, large, custom loader -->
+        <div class="flex flex-col items-center p-8 bg-white/10 backdrop-blur-sm rounded-xl shadow-2xl">
+            <div class="loader ease-linear rounded-full border-8 border-t-8 border-primary-blue h-16 w-16 mb-4"></div>
+            <p class="text-white text-xl font-semibold tracking-wider">Generating README...</p>
+            <p class="text-gray-300 text-sm mt-1">This might take a moment.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- Configuration and State ---
+        const API_KEY_STORAGE_KEY = 'gemini_readme_generator_api_key';
+        
+        // Model is fixed as requested
+        let apiKey = '';
+        let apiModel = 'gemini-2.5-flash-preview-09-2025'; 
+        let selectedLength = 'Short';
+
+        // Icon SVG Paths (Defined here for easy reference)
+        const EYE_OPEN_SVG = `<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`;
+        const EYE_CLOSED_SVG = `<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.027 10.027 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.064-1.789m.677 1.059a5 5 0 017.159 4.102m-4.502 1.455a7.973 7.973 0 00-1.492.353m-1.579.526a.5.5 0 01-.842-.562 10.038 10.038 0 013.882-6.526M12 15a3 3 0 100-6 3 3 0 000 6z"/></svg>`;
+
+
+        // --- DOM Elements ---
+        const modal = document.getElementById('apiKeyModal');
+        const apiKeyInput = document.getElementById('apiKeyInput');
+        const saveApiKeyButton = document.getElementById('saveApiKeyButton');
+        const keyError = document.getElementById('keyError');
+        const showSettingsButton = document.getElementById('showSettingsButton');
+        const modalContent = document.getElementById('modalContent');
+        const closeModalButton = document.getElementById('closeModalButton');
+        
+        // New elements for key toggle
+        const toggleApiKeyVisibility = document.getElementById('toggleApiKeyVisibility');
+        const eyeIconContainer = document.getElementById('eyeIconContainer');
+
+        const lengthButtons = document.querySelectorAll('.length-btn');
+        const descriptionInput = document.getElementById('descriptionInput');
+        const projectTypeSelect = document.getElementById('projectType');
+        const generateButton = document.getElementById('generateButton');
+        const markdownOutput = document.getElementById('markdownOutput');
+        const previewContainer = document.getElementById('previewContainer');
+        const copyButton = document.getElementById('copyButton');
+        
+        // Loading Overlay
+        const loadingOverlay = document.getElementById('loadingOverlay');
+
+        // --- Utility Functions ---
+
+        /**
+         * Converts markdown text to HTML and updates the preview area.
+         * @param {string} markdownText
+         */
+        function updatePreview(markdownText) {
+            if (markdownText.trim() === '') {
+                previewContainer.innerHTML = '<p class="text-gray-500">The rendered HTML preview of the README will show here.</p>';
+            } else {
+                previewContainer.innerHTML = marked.parse(markdownText);
+            }
+        }
+
+        /**
+         * Hides the loading overlay.
+         */
+        function stopLoading() {
+            loadingOverlay.classList.remove('opacity-100');
+            loadingOverlay.classList.add('opacity-0');
+            generateButton.disabled = false;
+            generateButton.innerHTML = 'Generate README';
+            setTimeout(() => {
+                loadingOverlay.classList.add('hidden');
+            }, 300); // Wait for transition
+        }
+
+        /**
+         * Shows the loading overlay.
+         */
+        function startLoading() {
+            loadingOverlay.classList.remove('hidden');
+            generateButton.disabled = true;
+            generateButton.innerHTML = '<div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div><span class="ml-2">Generating...</span>';
+            setTimeout(() => {
+                loadingOverlay.classList.remove('opacity-0');
+                loadingOverlay.classList.add('opacity-100');
+            }, 10);
+        }
+
+        /**
+         * Implements exponential backoff for API retries.
+         * @param {number} attempt
+         * @returns {Promise<void>}
+         */
+        function sleep(attempt) {
+            const delay = Math.pow(2, attempt) * 500;
+            return new Promise(resolve => setTimeout(resolve, delay));
+        }
+
+        // --- API Key Management & Modal Functions ---
+
+        /**
+         * Loads API key from localStorage and initializes the app state.
+         */
+        function loadApiKey() {
+            const storedKey = localStorage.getItem(API_KEY_STORAGE_KEY);
+            
+            if (storedKey) {
+                apiKey = storedKey;
+            }
+
+            // Pre-populate modal input
+            apiKeyInput.value = apiKey;
+            
+            if (!apiKey) {
+                // Show modal only if no key is set initially
+                showApiKeyModal();
+            }
+        }
+
+        /**
+         * Shows the API Key input modal.
+         */
+        function showApiKeyModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        /**
+         * Hides the API Key input modal.
+         */
+        function hideApiKeyModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        /**
+         * Handles saving the API key to localStorage.
+         */
+        saveApiKeyButton.addEventListener('click', () => {
+            const key = apiKeyInput.value.trim();
+
+            if (!key) {
+                keyError.textContent = 'API Key cannot be empty.';
+                keyError.classList.remove('hidden');
+                return;
+            }
+
+            // Save Key
+            localStorage.setItem(API_KEY_STORAGE_KEY, key);
+            apiKey = key;
+
+            keyError.classList.add('hidden');
+            hideApiKeyModal();
+        });
+        
+        // Listener for the new close button
+        closeModalButton.addEventListener('click', hideApiKeyModal);
+
+        showSettingsButton.addEventListener('click', () => {
+            // Repopulate key before showing
+            apiKeyInput.value = apiKey;
+            keyError.classList.add('hidden');
+            // Ensure input is password type when opening modal
+            apiKeyInput.type = 'password';
+            eyeIconContainer.innerHTML = EYE_CLOSED_SVG;
+            showApiKeyModal();
+        });
+
+        // Toggle API Key visibility logic
+        if (toggleApiKeyVisibility) {
+            toggleApiKeyVisibility.addEventListener('click', (e) => {
+                e.preventDefault();
+                const isPassword = apiKeyInput.type === 'password';
+                
+                if (isPassword) {
+                    apiKeyInput.type = 'text';
+                    eyeIconContainer.innerHTML = EYE_OPEN_SVG;
+                } else {
+                    apiKeyInput.type = 'password';
+                    eyeIconContainer.innerHTML = EYE_CLOSED_SVG;
+                }
+            });
+        }
+        
+        // --- Generation Logic ---
+
+        async function generateReadme() {
+            if (!apiKey) {
+                markdownOutput.value = 'Error: Please provide your Gemini API Key in the settings (gear icon) to proceed.';
+                updatePreview(markdownOutput.value);
+                showApiKeyModal();
+                return;
+            }
+
+            const description = descriptionInput.value.trim();
+            if (!description) {
+                markdownOutput.value = 'Please enter a project description to generate the README.';
+                updatePreview(markdownOutput.value);
+                return;
+            }
+
+            const projectType = projectTypeSelect.value;
+            const length = selectedLength;
+            const currentModel = apiModel; // Fixed model name
+
+            const systemPrompt = `You are a specialized AI assistant that writes professional, high-quality, and well-structured README.md files. Your output must be pure Markdown (including all necessary code fences, headings, and links). Do not include any conversational text, explanations, or introductory/closing remarks outside of the Markdown content. Focus on clarity and ease of use.`;
+
+            const userQuery = `Generate a comprehensive README for a project.
+Project Framework: ${projectType}
+Required Length/Detail: ${length}
+Project Description: ${description}
+
+The README must include:
+1. A descriptive project title and badge placeholders (e.g., license, build status).
+2. A brief, engaging description.
+3. A detailed 'Installation' section with code examples (e.g., 'npm install', cloning the repo). Always ensure package manager commands (npm, yarn, pnpm, pip, composer, etc.) are included and specific to the framework.
+4. A 'Usage' or 'Getting Started' section.
+5. A 'Key Features' section.
+6. A 'Contributing' section.
+7. A 'License' section.
+
+Tailor the depth of these sections to the specified length.`;
+
+            startLoading();
+            markdownOutput.value = 'Generating your README... please wait.';
+            updatePreview(markdownOutput.value);
+
+            // Dynamically construct the apiUrl using the fixed model
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${currentModel}:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            let finalResponseText = '';
+            const MAX_RETRIES = 3;
+
+            for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 && attempt < MAX_RETRIES - 1) {
+                            console.warn(`Attempt ${attempt + 1}: Rate limit exceeded. Retrying...`);
+                            await sleep(attempt);
+                            continue; // Retry
+                        }
+                        const errorData = await response.json();
+                        throw new Error(`API Error: ${response.status} - ${errorData.error?.message || 'Unknown error'}`);
+                    }
+
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+
+                    if (candidate && candidate.content?.parts?.[0]?.text) {
+                        finalResponseText = candidate.content.parts[0].text;
+                        break; // Success, exit loop
+                    } else {
+                        throw new Error('No content generated by the model.');
+                    }
+                } catch (error) {
+                    console.error('Fetch error:', error);
+                    finalResponseText = `Error: Failed to generate content using model ${currentModel}. ${error.message}. Please check your API key in the settings.`;
+                    if (error.message.includes('API Key') || error.message.includes('Unauthorized')) {
+                            showApiKeyModal();
+                    }
+                    if (attempt === MAX_RETRIES - 1) {
+                        // If all retries fail, set the error message and break
+                        break;
+                    }
+                    console.warn(`Attempt ${attempt + 1}: Failed. Retrying in ${Math.pow(2, attempt) * 500}ms...`);
+                    await sleep(attempt);
+                }
+            }
+
+            stopLoading();
+            markdownOutput.value = finalResponseText;
+            updatePreview(finalResponseText);
+        }
+
+        // --- Event Listeners ---
+
+        generateButton.addEventListener('click', generateReadme);
+
+        markdownOutput.addEventListener('input', (e) => {
+            updatePreview(e.target.value);
+        });
+
+        // Length selector logic
+        lengthButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Deselect all
+                lengthButtons.forEach(btn => {
+                    btn.classList.remove('active', 'bg-primary-blue', 'text-white');
+                    btn.classList.add('bg-gray-200', 'text-gray-700');
+                });
+
+                // Select current
+                button.classList.add('active', 'bg-primary-blue', 'text-white');
+                button.classList.remove('bg-gray-200', 'text-gray-700');
+                selectedLength = button.dataset.length;
+            });
+        });
+
+        // Copy to clipboard logic
+        copyButton.addEventListener('click', () => {
+            const textToCopy = markdownOutput.value;
+            if (textToCopy.trim() === '') return;
+
+            markdownOutput.select();
+            markdownOutput.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+
+                const originalText = copyButton.textContent;
+                copyButton.textContent = 'Copied!';
+                copyButton.classList.remove('bg-gray-100', 'text-gray-700');
+                copyButton.classList.add('bg-green-500', 'text-white');
+
+                setTimeout(() => {
+                    copyButton.textContent = originalText;
+                    copyButton.classList.add('bg-gray-100', 'text-gray-700');
+                    copyButton.classList.remove('bg-green-500', 'text-white');
+                }, 1500);
+
+            } catch (err) {
+                console.error('Could not copy text: ', err);
+                copyButton.textContent = 'Failed!';
+                setTimeout(() => { copyButton.textContent = 'Copy Markdown'; }, 1500);
+            }
+        });
+
+
+        // --- Initialization ---
+        window.onload = loadApiKey;
+
+        // Initialize preview container with placeholder content
+        updatePreview('');
+
+    </script>
+</body>
+</html>
